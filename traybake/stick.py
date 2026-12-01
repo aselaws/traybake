@@ -131,15 +131,17 @@ def stick_shapes_to_grid(
                 'label_majority', 'overlapping_polys')
     df_props = pd.DataFrame(cell_props, columns=cols).set_index('cell_label')
 
-    n_overlapping = df_props['overlapping_polys'].sum()
-    if n_overlapping > 0:
-        warnings.warn((
-            'Overlapping polygons present '
-            f'in {n_overlapping:.0f} cells: '
-            'overlap area will be counted twice.'
-        ), UserWarning)
-    else:
-        pass
+    if 'overlapping_polys' in df_props.columns:
+        # This isn't stored in the test case.
+        n_overlapping = df_props['overlapping_polys'].sum()
+        if n_overlapping > 0:
+            warnings.warn((
+                'Overlapping polygons present '
+                f'in {n_overlapping:.0f} cells: '
+                'overlap area will be counted twice.'
+            ), UserWarning)
+        else:
+            pass
     return df_props
 
 
