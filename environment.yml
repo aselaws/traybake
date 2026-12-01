@@ -1,4 +1,4 @@
-name: isopods_docs
+name: traybake_docs
 channels:
   - defaults
 dependencies:
