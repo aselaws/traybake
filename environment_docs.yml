@@ -1,8 +1,10 @@
-name: isopods_docs
+name: traybake_docs
 channels:
   - defaults
+  - conda-forge
 dependencies:
   - geopandas=1.1
+  - hatch
   - jupyter=1.1
   - jupyterlab=4.6
   - matplotlib=3.11
